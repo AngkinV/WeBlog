@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>活跃热力图 · 能跑就行</title>
-  <meta name="description" content="按站内文章日期查看年度写作活跃、当天文章与完整月份归档。">
+  <meta name="description" content="来自 GitHub 的真实贡献记录：年度提交热力图、连续活跃天数与公开仓库入口。">
   <script src="../js/theme.js"></script>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/editorial.css">
@@ -16,7 +16,7 @@
 
   <header class="nav">
     <div class="wrap nav__in">
-      <a class="brand" href="../index.html"><span class="brand__mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg></span><span data-site-name>能跑就行</span></a>
+      <a class="brand" href="../index.html"><span class="brand__mark" aria-hidden="true"><svg viewBox="24 6 50 89" fill="currentColor" preserveAspectRatio="xMidYMid meet"><path d="M73.7892 9.12595C69.3501 1.20478 61.8262 17.7197 60.2461 21.1572C56.9356 28.6299 55.2305 35.5788 53.5 43.5C51.5438 41.4076 48.5048 36.8913 47 34.5C46 32.5 44.178 33.3348 45.2582 35.5C44.2048 33.7065 44 31 40.4582 28.8541C31.3543 28.0321 23.7209 43.6536 25 51.5C28.5029 62.7044 40 53 42.8659 47.9845C42.5649 50.8241 42.5649 54.7847 45.424 56.1298C48.5 57 49.8631 54.9342 51.8194 52.9913C50.6908 64.7236 49.2612 76.9042 53.1737 88.4123C54.9794 94.9884 61.3747 96.6324 62.0519 88.5618C62.9547 78.5482 60.4719 68.7589 57.4623 59.3431C56.6347 56.6529 55.5 54.5 54.6886 51.7956C54.6886 48 55.6585 50.6972 57.0861 52.244C58.7413 54.0375 64.309 59.3431 66.5 59.5C65 57.5 64.5348 56.8771 64.309 56.6529C61.9014 53.6638 59.0423 50.8989 56.4842 47.9845C61.6757 40.5117 66.7167 32.3663 70.1777 23.7726C71.6825 19.3637 74.8425 13.7591 73.7892 9.12595ZM43.3926 40.8853C41.7373 45.4437 39.7811 48.956 35.9439 52.0945C26.1502 60.1051 25.1428 47.741 28.6457 41.8568C33.16 32.4411 42.7154 24.0715 43.3926 40.8853ZM52.5 49C51.2962 50.7187 49.5314 53.3274 47.5 54C45.8447 54.4484 45.3488 53.2902 45.0478 51.7956C44.145 46.8636 45.725 42.0063 46.4021 37.2237C48.0574 40.3622 50.119 42.8614 52 46C52.3762 46.822 53.0267 48.1033 52.5 49ZM55.1299 56.1298C58.3652 65.9192 60.5471 76.1569 59.6442 86.3947C58.7413 95.362 55.8823 88.8607 54.7537 84.3023C52.4213 74.2887 53 63.5 54.227 53.8133C54.528 54.5606 54.9042 55.6067 55.1299 56.1298ZM71.4568 11.1436C69.8767 21.755 62.0519 36.7006 55.4308 45.0701C56.7851 38.0457 58.7413 31.2454 61.45 24.5946C61.6757 23.2495 71.6072 3.52135 71.4568 11.1436Z"/></svg></span><span data-site-name>能跑就行</span></a>
       <button type="button" class="tool nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="打开主导航">菜单</button>
       <nav class="nav__menu" id="nav-menu" aria-label="主导航">
         <a href="../index.html">首页</a>
@@ -28,61 +28,62 @@
       <div class="nav__tools">
         <button type="button" class="tool tool--icon" id="theme-btn" aria-label="当前主题：深夜；点击切换主题" title="主题：深夜"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg><span class="sr-only" data-tool-label>主题：深夜</span></button>
         <button type="button" class="tool tool--icon" id="motion-btn" aria-pressed="false" aria-label="关闭页面动态效果" title="动态：开"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M10 8v8m4-8v8"/></svg><span class="sr-only" data-tool-label>动态：开</span></button>
+        <a class="tool tool--icon nav__github" href="https://github.com/AngkinV" target="_blank" rel="noopener noreferrer" aria-label="打开 GitHub 主页（新标签页）" title="GitHub · AngkinV"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-1.92c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg><span class="sr-only">GitHub</span></a>
       </div>
     </div>
   </header>
 
   <main id="main" class="wrap activity-page">
     <div class="activity-meta">
-      <p class="activity-meta__label"><span class="activity-dot" aria-hidden="true"></span>站内文章 / 写作活跃</p>
-      <p id="activity-meta-count">按文章日期记录</p>
+      <p class="activity-meta__label"><span class="activity-dot" aria-hidden="true"></span>GitHub / 真实贡献记录</p>
+      <p id="activity-meta-count">正在读取 GitHub 数据</p>
     </div>
 
     <section class="activity-hero" aria-labelledby="activity-title">
       <div class="activity-hero__head">
         <div class="activity-hero__copy">
           <h1 id="activity-title"><span data-cursor="blend">活跃热力图</span></h1>
-          <p class="activity-lede">把站内文章的写作日期，排成一整年的像素记录。选择一天，读读那天写下了什么。</p>
+          <p class="activity-lede">这一页的数据来自 GitHub 账号本身：每天的提交数、连续活跃的天数，还有公开仓库。点一格，看那天留下了多少。</p>
         </div>
         <div class="activity-hero__links">
           <div class="activity-actions">
-            <a class="btn" href="posts.html">阅读文章</a>
-            <a class="btn btn--ghost" id="activity-github" href="write.html#profile">填写GitHub主页</a>
+            <a class="btn" id="activity-github" href="https://github.com/AngkinV" target="_blank" rel="noopener noreferrer">打开GitHub主页</a>
+            <a class="btn btn--ghost" href="#repos">公开仓库</a>
           </div>
-          <p class="activity-note" id="activity-github-note">未绑定 GitHub。填写只设置主页链接，不会同步贡献。</p>
+          <p class="activity-note" id="activity-github-note">数据来自 GitHub 公开接口，页面加载时自动更新。</p>
         </div>
       </div>
-      <p class="activity-source">来源：本站文章与浏览器本地写作记录。本地记录仅当前浏览器可见。项目自带文章为示例内容；这里统计站内写作活跃，不代表作者的 GitHub 实绩。</p>
+      <p class="activity-source" id="activity-source">来源：GitHub 账号 @AngkinV 的公开贡献记录。只统计公开仓库里的提交，私有仓库和未提交的本地改动不会出现在这里。</p>
     </section>
 
-    <section class="activity-stats" aria-label="所选年度写作统计">
+    <section class="activity-stats" aria-label="所选年度 GitHub 统计">
       <article class="activity-stat">
-        <h2>年度文章</h2>
+        <h2>年度贡献</h2>
         <p class="activity-stat__value activity-stat__value--accent" id="stat-total">—</p>
         <p class="activity-stat__note" id="stat-total-note">按所选年统计</p>
       </article>
       <article class="activity-stat">
         <h2>最长连续活跃</h2>
         <p class="activity-stat__value" id="stat-streak">—</p>
-        <p class="activity-stat__note" id="stat-streak-note">连续有文章的日数，不跨年</p>
+        <p class="activity-stat__note" id="stat-streak-note">连续有提交的日数，不跨年</p>
       </article>
       <article class="activity-stat">
-        <h2>活跃话题</h2>
-        <p class="activity-stat__value" id="stat-topics">—</p>
-        <p class="activity-stat__note" id="stat-topics-note">按文章话题去重</p>
+        <h2>活跃天数</h2>
+        <p class="activity-stat__value" id="stat-days">—</p>
+        <p class="activity-stat__note" id="stat-days-note">这一年有提交的天数</p>
       </article>
       <article class="activity-stat">
-        <h2>主要类型</h2>
-        <p class="activity-stat__value activity-stat__value--type" id="stat-type">—</p>
-        <p class="activity-stat__note" id="stat-type-note">来自本站文章分类</p>
+        <h2>最忙一天</h2>
+        <p class="activity-stat__value activity-stat__value--type" id="stat-peak">—</p>
+        <p class="activity-stat__note" id="stat-peak-note">单日最高提交数</p>
       </article>
     </section>
 
     <section class="activity-heatmap" aria-labelledby="activity-calendar-title">
       <div class="activity-heatmap__head">
         <div>
-          <h2 id="activity-calendar-title">年度写作像素图</h2>
-          <p class="activity-note" id="heatmap-summary" role="status" aria-live="polite" aria-atomic="true">年度统计尚未载入，可先浏览文章。</p>
+          <h2 id="activity-calendar-title">年度提交像素图</h2>
+          <p class="activity-note" id="heatmap-summary" role="status" aria-live="polite" aria-atomic="true">正在读取 GitHub 贡献数据。</p>
         </div>
         <div class="activity-years" id="activity-years" role="group" aria-label="选择年份"></div>
       </div>
@@ -95,70 +96,49 @@
           <div class="activity-weekdays" aria-hidden="true">
             <span>周日</span><span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span>
           </div>
-          <div class="activity-days" id="heatmap-grid" role="group" aria-label="年度写作日历" aria-describedby="activity-keyboard-help"></div>
+          <div class="activity-days" id="heatmap-grid" role="group" aria-label="GitHub 年度提交日历" aria-describedby="activity-keyboard-help"></div>
         </div>
       </div>
 
       <div class="activity-heatmap__foot">
-        <p class="activity-readout" id="cell-readout">悬停或聚焦日期查看篇数，点击查看当天文章。</p>
-        <div class="activity-legend" aria-label="每日站内文章篇数图例">
+        <p class="activity-readout" id="cell-readout">悬停或聚焦日期查看提交数。</p>
+        <div class="activity-legend" aria-label="每日提交数图例">
           <span>少</span>
           <span class="activity-legend__item"><span class="activity-level activity-level--0" aria-hidden="true"></span>0</span>
-          <span class="activity-legend__item"><span class="activity-level activity-level--1" aria-hidden="true"></span>1–2</span>
-          <span class="activity-legend__item"><span class="activity-level activity-level--2" aria-hidden="true"></span>3–4</span>
-          <span class="activity-legend__item"><span class="activity-level activity-level--3" aria-hidden="true"></span>5–6</span>
-          <span class="activity-legend__item"><span class="activity-level activity-level--4" aria-hidden="true"></span>7+</span>
-          <span>篇 / 多</span>
+          <span class="activity-legend__item"><span class="activity-level activity-level--1" aria-hidden="true"></span>1–3</span>
+          <span class="activity-legend__item"><span class="activity-level activity-level--2" aria-hidden="true"></span>4–9</span>
+          <span class="activity-legend__item"><span class="activity-level activity-level--3" aria-hidden="true"></span>10–19</span>
+          <span class="activity-legend__item"><span class="activity-level activity-level--4" aria-hidden="true"></span>20+</span>
+          <span>多</span>
           <span class="activity-legend__item"><span class="activity-level activity-level--future" aria-hidden="true"></span>未来日期</span>
         </div>
       </div>
-      <p class="activity-help" id="activity-keyboard-help">每周从周日开始。日历只有一个 Tab 入口：左右键跨 7 天，上下键跨 1 天；Home / End 到本周首尾，Ctrl + Home / End 到可选日期首尾，Enter 或空格选择日期。未来日期不可选。</p>
-
-      <div class="activity-selected" aria-labelledby="activity-day-title">
-        <div class="activity-selected__head">
-          <h3 id="activity-day-title">当天文章</h3>
-          <p class="activity-note" id="activity-selected-date" role="status" aria-live="polite" aria-atomic="true"></p>
-        </div>
-        <div class="activity-day-posts" id="activity-day-posts"></div>
-      </div>
+      <p class="activity-help" id="activity-keyboard-help">每周从周日开始。日历只有一个 Tab 入口：左右键跨 7 天，上下键跨 1 天；Home / End 到本周首尾，Ctrl + Home / End 到可选日期首尾。未来日期不可选。</p>
     </section>
 
-    <section class="activity-writing" aria-labelledby="activity-writing-title">
+    <section class="activity-repos" id="repos" aria-labelledby="repos-title">
       <div class="activity-section-head">
         <div>
-          <h2 id="activity-writing-title">近期文章与写作动态</h2>
-          <p class="activity-note" id="activity-writing-scope">随所选年度更新</p>
+          <h2 id="repos-title">公开仓库</h2>
+          <p class="activity-note" id="repos-note">按最近推送排序，点开直接去 GitHub。</p>
         </div>
-        <a class="tool" href="posts.html">全部文章</a>
+        <a class="tool" id="repos-all" href="https://github.com/AngkinV?tab=repositories" target="_blank" rel="noopener noreferrer">全部仓库 ↗</a>
       </div>
-      <div class="activity-writing-grid">
-        <div class="activity-recent">
-          <h3 class="activity-section-label" id="activity-recent-title">近期文章</h3>
-          <div class="activity-recent-posts" id="activity-recent-posts"></div>
-        </div>
-        <aside class="activity-stream" aria-labelledby="activity-stream-title">
-          <div class="activity-stream__head">
-            <h3 id="activity-stream-title">写作动态</h3>
-            <span id="activity-stream-year"></span>
-          </div>
-          <ul class="activity-events" id="activity-events"></ul>
-          <a class="btn btn--ghost" href="write.html#post">写一篇文章</a>
-        </aside>
-      </div>
+      <div class="repo-grid" id="repo-grid"></div>
     </section>
 
     <section class="activity-archive" id="archive" aria-labelledby="activity-archive-title">
       <div class="activity-section-head">
         <div>
-          <h2 id="activity-archive-title">完整月份归档</h2>
-          <p class="activity-note">全部 <span id="activity-archive-count" data-count="all"></span> 篇文章，月份从新到旧，同日后写先。归档不随所选年份筛选，保留未来和未识别日期的文章。</p>
+          <h2 id="activity-archive-title">站内文章归档</h2>
+          <p class="activity-note">全部 <span id="activity-archive-count" data-count="all"></span> 篇文章，月份从新到旧，同日后写先。这里是本站自己写的文章，和上面的 GitHub 贡献是两回事。</p>
         </div>
         <a class="tool" href="#main">回到顶部</a>
       </div>
       <div class="log activity-timeline" id="log"></div>
     </section>
 
-    <noscript><p class="activity-source">启用 JavaScript 后可查看写作日历与归档。也可以直接<a href="posts.html">打开文章列表</a>或<a href="write.html#post">进入写作台</a>。</p></noscript>
+    <noscript><p class="activity-source">启用 JavaScript 后可查看 GitHub 贡献日历与仓库列表。也可以直接<a href="https://github.com/AngkinV">打开 GitHub 主页</a>。</p></noscript>
   </main>
 
   <footer class="foot"><div class="wrap foot__in"><p class="foot__copyright">© <span data-year>2026</span> <span data-site-name>能跑就行</span>. All rights reserved.</p><nav aria-label="页脚导航"><a href="../index.html">首页</a><a href="posts.html">文章</a><a href="log.html" aria-current="page">活跃热力图</a><a href="links.html">友链</a><a href="about.html">关于</a><button type="button" class="foot__rss" data-rss title="导出当前站内文章的 RSS 文件">RSS</button><a href="#main" data-back-top>回到顶部 ↑</a></nav></div><p class="sr-only" id="rss-status" role="status" aria-live="polite"></p></footer>
@@ -168,6 +148,7 @@
   <script src="../js/site.js"></script>
   <script src="../js/motion.js"></script>
   <script src="../js/cursor.js"></script>
+  <script src="../js/github.js"></script>
   <script src="../js/log.js"></script>
 </body>
 </html>

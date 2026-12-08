@@ -24,6 +24,22 @@
     return node;
   }
 
+  /* 英文 key 只用于数据与样式，读者看到的是中文栏目和话题。 */
+  function typeName(item) {
+    var type = BLOG.types[item.type];
+    return type ? type.label : '杂项';
+  }
+  function postLabel(item) {
+    var label = el('span', 'commit post-label');
+    label.append(el('span', 'type type--' + item.type, typeName(item)));
+    if (item.scope) {
+      var separator = el('span', 'post-label__separator', '·');
+      separator.setAttribute('aria-hidden', 'true');
+      label.append(separator, el('span', 'scope', item.scope));
+    }
+    return label;
+  }
+
   if (at < 0) {
     document.title = '没找到这篇文章 · ' + siteName;
     var empty = el('section', 'post-empty');
@@ -42,7 +58,7 @@
   var post = posts[at];
   var older = posts[at + 1];
   var newer = posts[at - 1];
-  var typeLabel = BLOG.types[post.type].label;
+  var typeLabel = typeName(post);
   document.title = post.title + ' · ' + siteName;
   var description = document.querySelector('meta[name="description"]');
   description.content = post.summary;
@@ -53,9 +69,12 @@
   meta.append(published, ' · ', typeLabel, ' · ', post.scope);
   top.append(meta);
 
+  /* 目录与正文是独立的两列；标题、封面和分页都属于正文列。 */
+  var layout = el('div', 'post-layout');
+  var content = el('div', 'post-content');
   var hero = el('header', 'post-hero');
   var eyebrow = el('p', 'post-eyebrow');
-  eyebrow.append(NPJX.commit(post));
+  eyebrow.append(postLabel(post));
   var title = el('h1', 'post-hero__title');
   var titleText = el('span', '', post.title);
   titleText.dataset.cursor = 'blend';
@@ -66,9 +85,12 @@
   var heroActions = el('div', 'post-hero__actions');
   var readLink = link('开始阅读 →', '#article-body', 'btn');
   heroActions.append(readLink);
+  if (post.type === 'reading') {
+    heroActions.append(link('阅读栏目 →', NPJX.url('posts.html?type=reading'), 'tool'));
+  }
   hero.append(heroActions);
   box.setAttribute('aria-labelledby', 'post-title');
-  box.append(hero);
+  content.append(hero);
 
   /* 封面仅来自当前文章；data URI 不经过会添加 ../ 的 asset()。 */
   var cover = post.cover;
@@ -89,42 +111,77 @@
       requestLayout();
     }, { once: true });
     figure.append(image);
-    box.append(figure, coverNotice);
+    content.append(figure, coverNotice);
     image.src = /^data:image\//i.test(cover) ? cover : NPJX.asset(cover);
   }
 
-  var layout = el('div', 'post-layout');
-  var mobileToc = el('div', 'post-mobile-toc');
+  var mobileToc = el('details', 'post-mobile-toc');
   var prose = el('div', 'prose post-prose');
   prose.id = 'article-body';
   prose.tabIndex = -1;
   NPJX.renderBody(post.body, prose);
-  var sidebar = el('aside', 'post-sidebar');
-  sidebar.setAttribute('aria-label', '文章信息与阅读工具');
+  /* 已有的独立引文段落只改语义与排版，不改写文章内容。 */
+  prose.querySelectorAll('p').forEach(function (paragraph) {
+    if (/^[“「『]/.test(paragraph.textContent) && /[”」』]\s*——/.test(paragraph.textContent)) {
+      var quote = el('blockquote', 'post-quote');
+      paragraph.replaceWith(quote);
+      quote.append(paragraph);
+    }
+  });
 
-  var info = el('section', 'post-panel post-info');
-  info.append(el('h2', 'post-panel__heading', '文章信息'));
+  var headings = Array.prototype.slice.call(prose.querySelectorAll('h2'));
+  var sidebar = el('aside', 'post-sidebar');
+  sidebar.setAttribute('aria-label', '文章目录与信息');
+  var sidebarHead = el('div', 'post-sidebar__head');
+  var sidebarTitle = el('h2', 'post-toc__title', headings.length ? '目录' : '信息');
+  var tocToggle = el('button', 'post-toc-toggle');
+  tocToggle.type = 'button';
+  tocToggle.id = 'post-toc-toggle';
+  tocToggle.setAttribute('aria-controls', 'post-sidebar-body');
+  var toggleIcon = el('span', 'post-toc-toggle__icon', '←');
+  toggleIcon.setAttribute('aria-hidden', 'true');
+  var toggleLabel = el('span', 'post-toc-toggle__label', '收起');
+  tocToggle.append(toggleIcon, toggleLabel);
+  sidebarHead.append(sidebarTitle, tocToggle);
+  var sidebarBody = el('div', 'post-sidebar__body');
+  sidebarBody.id = 'post-sidebar-body';
+  var tools = el('div', 'post-tools');
+  var mobileTools = el('div', 'post-mobile-tools');
+  var tocCollapsed = false;
+  try { tocCollapsed = sessionStorage.getItem('weblog-post-toc-collapsed') === '1'; } catch (error) {}
+  tocToggle.addEventListener('click', function () {
+    tocCollapsed = !tocCollapsed;
+    try { sessionStorage.setItem('weblog-post-toc-collapsed', tocCollapsed ? '1' : '0'); } catch (error) {}
+    applyTocState();
+    requestLayout();
+  });
+
+  var info = el('section', 'post-info');
+  info.append(el('h2', 'post-info__heading', '文章信息'));
   var facts = el('dl');
   function fact(label, value) {
     var row = el('div', 'post-info__row');
     row.append(el('dt', '', label), el('dd', '', value));
     facts.append(row);
   }
-  fact('文章 ID', post.id);
+  fact('编号', post.id);
   fact('日期', post.date);
-  fact('类型', typeLabel + ' / ' + post.type);
-  fact('话题', post.scope);
+  fact('栏目', typeLabel);
+  if (post.scope) fact('话题', post.scope);
   info.append(facts);
 
-  var headings = Array.prototype.slice.call(prose.querySelectorAll('h2'));
-  var toc = null;
+  var tocNav = null;
   var tocLinks = [];
+  var tocSummary = el('summary', 'post-toc__summary', '本页目录 · ' + headings.length + ' 节');
+  tocSummary.setAttribute('aria-controls', 'post-toc-nav');
+  tocSummary.setAttribute('aria-expanded', 'false');
+  mobileToc.append(tocSummary);
+  mobileToc.hidden = !headings.length;
   if (headings.length) {
-    toc = el('details', 'post-panel post-toc');
-    var summary = el('summary', 'post-toc__summary', '本页目录 · ' + headings.length + ' 节');
-    var tocNav = el('nav');
+    tocNav = el('nav', 'post-toc');
+    tocNav.id = 'post-toc-nav';
     tocNav.setAttribute('aria-label', '文章目录');
-    var tocList = el('ul', 'post-toc__list');
+    var tocList = el('ol', 'post-toc__list');
     headings.forEach(function (heading, index) {
       heading.id = 'article-section-' + (index + 1);
       heading.tabIndex = -1;
@@ -136,18 +193,19 @@
       tocList.append(item);
     });
     tocNav.append(tocList);
-    toc.append(summary, tocNav);
+    sidebarBody.append(tocNav);
+  } else {
+    sidebarBody.append(el('p', 'post-toc__empty', '这篇文章没有分小节，直接读就好。'));
   }
+  mobileToc.addEventListener('toggle', function () {
+    tocSummary.setAttribute('aria-expanded', String(mobileToc.open));
+    requestLayout();
+  });
 
-  var actions = el('section', 'post-panel post-actions');
-  actions.append(el('p', 'post-actions__intro', '继续阅读，或留下一份文章地址。'));
-  var actionButtons = el('div', 'post-action-buttons');
-  var copyButton = el('button', 'tool', '复制链接');
+  var actions = el('section', 'post-actions');
+  actions.setAttribute('aria-label', '分享文章');
+  var copyButton = el('button', 'post-copy-button', '复制链接');
   copyButton.type = 'button';
-  var following = newer || older;
-  var continueLink = link(following ? (newer ? '更新的一篇 →' : '← 更早的一篇') : '全部文章',
-    following ? NPJX.url('post.html?id=' + encodeURIComponent(following.id)) : NPJX.url('posts.html'), 'btn');
-  actionButtons.append(copyButton, continueLink);
   var copyStatus = el('p', 'post-copy-status');
   copyStatus.setAttribute('role', 'status');
   copyStatus.setAttribute('aria-live', 'polite');
@@ -166,14 +224,17 @@
   addressInput.value = shareAddress;
   addressInput.addEventListener('focus', function () { addressInput.select(); });
   manualCopy.append(addressLabel, addressInput);
-  actions.append(actionButtons, copyStatus, manualCopy);
+  actions.append(copyButton, copyStatus, manualCopy);
   if (location.protocol === 'file:') {
     actions.append(el('p', 'post-address-note', '这是本机文件地址，不是其他人可直接打开的公开链接。'));
   } else if (/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname)) {
-    actions.append(el('p', 'post-address-note', '当前地址是本机预览地址；分享给他人前需要部署站点。'));
+    actions.append(el('p', 'post-address-note', '当前是本机预览地址，部署后才能分享给他人。'));
   }
-  sidebar.append(info, actions);
-  layout.append(mobileToc, prose, sidebar);
+  tools.append(info, actions);
+  sidebarBody.append(tools);
+  sidebar.append(sidebarHead, sidebarBody);
+  content.append(mobileToc, prose, mobileTools);
+  layout.append(sidebar, content);
   box.append(layout);
 
   if (older || newer) {
@@ -185,18 +246,18 @@
       var details = el('span', 'post-pagination__meta');
       var date = el('time', '', target.date);
       date.dateTime = target.date;
-      details.append(NPJX.commit(target), ' · ', date);
+      details.append(postLabel(target), ' · ', date);
       node.append(details);
       return node;
     }
     if (older) pager.append(pagerLink(older, '← 更早的一篇', 'post-pagination__link--older'));
     if (newer) pager.append(pagerLink(newer, '更新的一篇 →', 'post-pagination__link--newer'));
-    box.append(pager);
+    content.append(pager);
   }
   var bottom = el('div', 'post-bottom');
   var topLink = link('回到顶部 ↑', '#article-top', 'tool');
   bottom.append(link('← 全部文章', NPJX.url('posts.html'), 'tool'), topLink);
-  box.append(bottom);
+  content.append(bottom);
 
   var desktop = window.matchMedia('(min-width: 1024px)');
   var tocMode = null;
@@ -207,18 +268,34 @@
   var layoutFrame = 0;
   var fragmentFrame = 0;
   var copyResetTimer = 0;
-  var resizeObserver = new window.ResizeObserver(requestLayout);
+  var resizeObserver = window.ResizeObserver ? new window.ResizeObserver(requestLayout) : null;
 
   function isDesktop() { return desktop.matches; }
+  function applyTocState() {
+    layout.classList.toggle('is-toc-collapsed', isDesktop() && tocCollapsed);
+    sidebarBody.hidden = isDesktop() && tocCollapsed;
+    tocToggle.setAttribute('aria-expanded', String(!tocCollapsed));
+    var name = headings.length ? '目录' : '侧栏';
+    tocToggle.setAttribute('aria-label', (tocCollapsed ? '展开' : '收起') + name);
+    tocToggle.title = (tocCollapsed ? '展开' : '收起') + name;
+    toggleIcon.textContent = tocCollapsed ? '→' : '←';
+    toggleLabel.textContent = tocCollapsed ? (headings.length ? '目录' : '信息') : '收起';
+  }
   function moveToc() {
     var wide = isDesktop();
     if (tocMode === wide) return;
     tocMode = wide;
     sidebar.classList.remove('is-sticky');
-    if (!toc) return;
-    if (wide) sidebar.insertBefore(toc, actions);
-    else mobileToc.append(toc);
-    toc.open = wide;
+    if (wide) {
+      sidebarBody.append(tools);
+      if (tocNav) sidebarBody.insertBefore(tocNav, tools);
+    } else {
+      if (tocNav) mobileToc.append(tocNav);
+      mobileTools.append(tools);
+      mobileToc.open = false;
+      tocSummary.setAttribute('aria-expanded', 'false');
+    }
+    applyTocState();
   }
   function updateLayout() {
     moveToc();
@@ -229,7 +306,7 @@
       box.style.setProperty('--post-anchor-offset', anchorOffset + 'px');
     }
     var room = window.innerHeight - anchorOffset - 24;
-    sidebar.classList.toggle('is-sticky', isDesktop() && room > 0 && sidebar.scrollHeight <= room);
+    sidebar.classList.toggle('is-sticky', isDesktop() && room > 0);
     requestActive();
   }
   function requestLayout() {
@@ -269,13 +346,17 @@
       node.focus({ preventScroll: true });
     }
     window.scrollTo({ top: Math.max(0, y), left: window.scrollX,
-      behavior: animate && window.NPJXMotion.allowed() ? 'smooth' : 'instant' });
+      behavior: animate && window.NPJXMotion && window.NPJXMotion.allowed() ? 'smooth' : 'instant' });
     requestActive();
   }
   function bindFragmentLink(anchor, target) {
     anchor.addEventListener('click', function (event) {
       if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      if (!isDesktop() && anchor.classList.contains('post-toc__link')) {
+        mobileToc.open = false;
+        tocSummary.setAttribute('aria-expanded', 'false');
+      }
       if (location.hash !== '#' + target.id) {
         var next = new URL(location.href);
         next.hash = target.id;
@@ -362,8 +443,10 @@
     window.addEventListener('popstate', followFragment);
     window.addEventListener('hashchange', followFragment);
     desktop.addEventListener('change', onMediaChange);
-    resizeObserver.observe(navHeader);
-    resizeObserver.observe(sidebar);
+    if (resizeObserver) {
+      resizeObserver.observe(navHeader);
+      resizeObserver.observe(sidebar);
+    }
     updateLayout();
     requestActive();
   }
@@ -374,7 +457,7 @@
     window.removeEventListener('popstate', followFragment);
     window.removeEventListener('hashchange', followFragment);
     desktop.removeEventListener('change', onMediaChange);
-    resizeObserver.disconnect();
+    if (resizeObserver) resizeObserver.disconnect();
     [activeFrame, layoutFrame, fragmentFrame].forEach(function (frame) { if (frame) window.cancelAnimationFrame(frame); });
     activeFrame = layoutFrame = fragmentFrame = 0;
     if (copyResetTimer) { clearTimeout(copyResetTimer); copyResetTimer = 0; }

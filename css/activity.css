@@ -76,45 +76,17 @@
 .activity-page .activity-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; color: var(--muted); font: 12px/1.8 var(--mono); }
 .activity-page .activity-legend__item { display: inline-flex; align-items: center; gap: 5px; }
 .activity-page .activity-help { margin-top: 16px; color: var(--muted); font-size: 12px; line-height: 1.8; }
-.activity-page .activity-selected { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
-.activity-page .activity-selected__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 16px; }
-.activity-page .activity-selected h3 { font: 600 20px/1.4 var(--serif); }
-.activity-page .activity-selected__head .activity-note { font-family: var(--mono); }
-.activity-page .activity-day-posts { display: grid; gap: 12px; }
-.activity-page .activity-day-posts .activity-post { background: var(--bg); }
 
-.activity-page .activity-writing, .activity-page .activity-archive { min-width: 0; margin-top: 64px; }
 .activity-page .activity-section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--line-2); }
 .activity-page .activity-section-head > div { flex: 1 1 360px; min-width: 0; }
 .activity-page .activity-section-head h2 { font: 600 26px/1.4 var(--serif); }
 .activity-page .activity-section-head .activity-note { max-width: 62em; margin-top: 8px; }
-.activity-page .activity-writing-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
-.activity-page .activity-recent { min-width: 0; }
 .activity-page .activity-section-label { margin-bottom: 12px; color: var(--muted); font: 500 13px/1.8 var(--mono); }
-.activity-page .activity-recent-posts { display: grid; gap: 16px; }
-.activity-page .activity-post { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
-.activity-page .activity-post__copy { flex: 1 1 260px; min-width: 0; }
-.activity-page .activity-post__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 10px; color: var(--muted); font: 12px/1.8 var(--mono); }
-.activity-page .activity-post__title { color: var(--ink); font: 600 21px/1.45 var(--serif); overflow-wrap: anywhere; }
-.activity-page .activity-post__title a { text-decoration: none; }
-.activity-page .activity-post__title a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.activity-page .activity-post__summary { margin-top: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
-.activity-page .activity-post__open { flex: none; }
-.activity-page .activity-stream { min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
-.activity-page .activity-stream__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.activity-page .activity-stream__head h3 { font: 600 20px/1.4 var(--serif); }
-.activity-page .activity-stream__head span { color: var(--muted); font: 12px/1.8 var(--mono); }
-.activity-page .activity-events { margin: 0 0 20px; padding: 0; list-style: none; }
 .activity-page .activity-event { padding: 16px 0; border-bottom: 1px solid var(--line); }
 .activity-page .activity-event__link { display: block; text-decoration: none; }
 .activity-page .activity-event__meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; color: var(--muted); font: 12px/1.8 var(--mono); }
 .activity-page .activity-event__title { display: block; margin-top: 8px; color: var(--ink); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
 .activity-page .activity-event__link:hover .activity-event__title { text-decoration: underline; text-underline-offset: 4px; }
-.activity-page .activity-stream > .btn { width: 100%; }
-.activity-page .activity-empty { padding: 24px; border: 1px dashed var(--line-2); border-radius: 8px; background: var(--bg); color: var(--muted); font-size: 14px; line-height: 1.8; }
-.activity-page .activity-empty .activity-actions { margin-top: 14px; }
-.activity-page .activity-empty .btn { display: inline-flex; padding: 9px 14px; font-size: 13px; }
-.activity-page .activity-events > li > .activity-empty { margin-top: 16px; }
 
 .activity-page .activity-timeline { position: relative; padding: 0 0 0 28px; border-left: 1px solid var(--line-2); }
 .activity-page .activity-timeline h2 { position: relative; margin-top: 36px; padding-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--ink-2); font: 500 13px/1.8 var(--mono); }
@@ -131,7 +103,6 @@
 
 @media (min-width: 1024px) {
   .activity-page .activity-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .activity-page .activity-writing-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 }
 
 @media (max-width: 767px) {
@@ -144,11 +115,35 @@
   .activity-page .activity-years { width: 100%; }
   .activity-page .activity-stat__value { font-size: 32px; }
   .activity-page .activity-stat__value--type { font-size: 26px; }
-  .activity-page .activity-writing, .activity-page .activity-archive { margin-top: 48px; }
   .activity-page .activity-section-head h2 { font-size: 24px; }
-  .activity-page .activity-post, .activity-page .activity-stream { padding: 20px; }
   .activity-page .activity-timeline { padding-left: 20px; }
   .activity-page .activity-timeline h2::before { left: -25px; }
   .activity-page .activity-timeline a { grid-template-columns: 80px minmax(0, 1fr); }
   .activity-page .activity-timeline .t { grid-column: 1 / -1; }
+}
+
+/* 2026-12-08：真实 GitHub 仓库卡片。沿用热力图同一套边框与字号节奏。 */
+.activity-page .activity-repos { min-width: 0; margin-top: 64px; }
+.activity-page .repo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.activity-page .repo-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); color: inherit; text-decoration: none; transition: border-color var(--state-duration), background-color var(--state-duration); }
+.activity-page .repo-card:hover { border-color: var(--line-2); background: var(--surface-container); }
+.activity-page .repo-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.activity-page .repo-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+.activity-page .repo-card__name { min-width: 0; color: var(--ink); font: 600 19px/1.4 var(--mono); overflow-wrap: anywhere; }
+.activity-page .repo-card:hover .repo-card__name { text-decoration: underline; text-underline-offset: 4px; }
+.activity-page .repo-card__badge { flex: none; padding: 1px 6px; border: 1px solid var(--line-2); border-radius: 3px; color: var(--muted); font: 10px/1.6 var(--mono); letter-spacing: .5px; }
+.activity-page .repo-card__desc { flex: 1; margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; }
+.activity-page .repo-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; color: var(--muted); font: 12px/1.8 var(--mono); }
+.activity-page .repo-card__lang { display: inline-flex; align-items: center; gap: 6px; }
+.activity-page .repo-card__lang i { display: block; width: 9px; height: 9px; border-radius: 50%; }
+
+@media (min-width: 640px) {
+  .activity-page .repo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .activity-page .repo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .activity-page .activity-repos { margin-top: 48px; }
+  .activity-page .repo-card { padding: 20px; }
 }

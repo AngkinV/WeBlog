@@ -45,7 +45,9 @@
 .interior-page #main .row__acts { flex-wrap: wrap; }
 
 /* 文章列表：以真实条目重排为首页同款目录行，而不是继续保留旧圆角卡片墙。 */
+.posts-page #main [hidden] { display: none !important; }
 .posts-page .filters { gap: 8px; padding: 16px 0; margin-bottom: 0; border-bottom: 1px solid var(--line); }
+.posts-page #main .filters .chip { font: 400 13px/20px var(--sans); }
 .posts-page .search .input { height: 44px; }
 .posts-page .result-count { margin: 0; padding-block: 16px; color: var(--muted); font: 400 11px/16px var(--mono); }
 .posts-page .post-grid { display: block; padding-bottom: 0; counter-reset: article-index; }
@@ -60,13 +62,21 @@
 .posts-page .post-grid .card .scope { overflow-wrap: anywhere; }
 .posts-page .card:hover .card__title { color: var(--accent); text-decoration: none; }
 
-/* 文章阅读：保留72ch正文与单一目录，只统一标题/代码框/边栏/分页的视觉语言。 */
+/* 两个文章页面的标签：中文栏目 + 话题，保留共享结构和类型配色。 */
+.posts-page #main .post-label,
+.post-page #main .post-label { gap: 8px; font: 400 12px/20px var(--sans); white-space: normal; }
+.posts-page #main .type--reading,
+.post-page #main .type--reading { --t: var(--accent); }
+.posts-page #main .post-label__separator,
+.post-page #main .post-label__separator { color: var(--muted); }
+
+/* 文章阅读：正文独占右列，左侧目录 / 信息不套卡片，段落最长78ch。 */
+.post-page.interior-page { --interior-width: 1280px; }
 .post-page.interior-page #main { width: 100%; min-width: 0; }
 .post-page.interior-page #main .article { width: 100%; max-width: var(--interior-width); padding: 32px 32px 64px; }
 .post-page.interior-page #main .post-topbar { padding-bottom: 16px; margin-bottom: 48px; border-bottom: 1px solid var(--line); }
 .post-page.interior-page #main .post-topbar__meta,
 .post-page.interior-page #main .post-eyebrow,
-.post-page.interior-page #main .post-info,
 .post-page.interior-page #main .post-pagination__meta { font: 400 11px/18px var(--mono); }
 .post-page.interior-page #article .btn,
 .post-page.interior-page #article .tool,
@@ -75,17 +85,18 @@
 .post-page.interior-page #article .tool { background: transparent; }
 .post-page.interior-page #main .post-hero__title,
 .post-page.interior-page #main .post-empty__title { margin: 0; font: 400 48px/56px var(--serif); letter-spacing: -.02em; }
-.post-page.interior-page #main .post-summary { color: var(--muted); font-size: 17px; line-height: 28px; }
+.post-page.interior-page #main .post-summary { color: var(--ink-2); font-size: 17px; line-height: 28px; }
 .post-page.interior-page #main .post-cover,
 .post-page.interior-page #main .post-prose pre,
-.post-page.interior-page #main .post-panel,
 .post-page.interior-page #main .post-pagination { border-radius: var(--radius); background: var(--surface-container-low); }
 .post-page.interior-page #main .post-prose p,
 .post-page.interior-page #main .post-prose ul { font-size: 17px; line-height: 1.8; }
 .post-page.interior-page #main .post-prose h2 { font: 400 28px/36px var(--serif); }
-.post-page.interior-page #main .post-panel { padding: 24px; }
-.post-page.interior-page #main .post-panel__heading,
-.post-page.interior-page #main .post-toc__summary { font: 400 12px/20px var(--mono); }
+.post-page.interior-page #main .post-sidebar,
+.post-page.interior-page #main .post-toc,
+.post-page.interior-page #main .post-info,
+.post-page.interior-page #main .post-actions { border: 0; background: transparent; }
+.post-page.interior-page #main .post-toc__summary { font: 400 13px/20px var(--sans); }
 .post-page.interior-page #main .post-toc__link[aria-current="location"] { font-weight: 400; }
 .post-page.interior-page #main .post-pagination__link { padding: 32px; background: transparent; }
 .post-page.interior-page #main .post-pagination__title { font: 400 24px/32px var(--serif); }
@@ -111,18 +122,8 @@
 .interior-page #main.activity-page .activity-stat__value--type { font: 400 28px/40px var(--mono); }
 .interior-page #main.activity-page .activity-heatmap { padding: 32px; border-color: var(--line); border-radius: var(--radius); background: transparent; }
 .interior-page #main.activity-page .activity-heatmap h2,
-.interior-page #main.activity-page .activity-section-head h2,
-.interior-page #main.activity-page .activity-selected h3,
-.interior-page #main.activity-page .activity-stream__head h3 { font: 400 24px/32px var(--serif); }
+.interior-page #main.activity-page .activity-section-head h2 { font: 400 24px/32px var(--serif); }
 .interior-page #main.activity-page .activity-section-head { border-color: var(--line); }
-.interior-page #main.activity-page .activity-writing-grid { gap: 0; border: 1px solid var(--line); }
-.interior-page #main.activity-page .activity-recent { padding: 32px; }
-.interior-page #main.activity-page .activity-stream { padding: 32px; border: 0; border-top: 1px solid var(--line); border-radius: var(--radius); background: transparent; }
-.interior-page #main.activity-page .activity-recent-posts { gap: 0; }
-.interior-page #main.activity-page .activity-post { padding: 24px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: var(--radius); background: transparent; }
-.interior-page #main.activity-page .activity-post__title { font: 400 24px/32px var(--serif); }
-.interior-page #main.activity-page .activity-post__summary { color: var(--muted); font-size: 15px; line-height: 24px; }
-.interior-page #main.activity-page .activity-empty { border-radius: var(--radius); background: transparent; }
 .interior-page #main.activity-page .activity-timeline { padding-bottom: 0; }
 
 /* 友链：同一条细线连接的网格，去掉原来的独立圆角卡片。 */
@@ -179,9 +180,6 @@
 .guestbook-page .msg__text { color: var(--ink-2); font-size: 15px; line-height: 24px; }
 .guestbook-page .gb__note { font-size: 13px; line-height: 24px; }
 
-@media (min-width: 1024px) {
-  .interior-page #main.activity-page .activity-stream { border-top: 0; border-left: 1px solid var(--line); }
-}
 @media (max-width: 1023px) {
   .links-page .friends { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .write-page .editor { grid-template-columns: minmax(0, 1fr); }
@@ -207,12 +205,9 @@
   .post-page.interior-page #main .article { padding: 24px 24px 48px; }
   .post-page.interior-page #main .post-topbar { margin-bottom: 32px; }
   .post-page.interior-page #main .post-prose h2 { font-size: 24px; line-height: 32px; }
-  .post-page.interior-page #main .post-panel,
   .post-page.interior-page #main .post-pagination__link { padding: 24px; }
   .interior-page #main.activity-page .activity-hero { padding-top: 32px; }
-  .interior-page #main.activity-page .activity-heatmap,
-  .interior-page #main.activity-page .activity-recent,
-  .interior-page #main.activity-page .activity-stream { padding: 24px; }
+  .interior-page #main.activity-page .activity-heatmap { padding: 24px; }
   .links-page .friends,
   .links-page .links__grid { grid-template-columns: minmax(0, 1fr); }
   .links-page .box { padding: 24px; }

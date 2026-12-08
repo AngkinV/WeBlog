@@ -61,7 +61,7 @@ button, input { font: inherit; }
 }
 .nav__in { display: flex; align-items: center; gap: 20px; height: 60px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; text-decoration: none; }
-.brand__mark { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: var(--bg); }
+.brand__mark { display: flex; align-items: center; height: 28px; border-radius: 0; background: none; color: var(--ink); }
 .nav__menu { display: flex; align-items: center; gap: 2px; flex: 1; }
 .nav__menu > a { padding: 6px 10px; border-radius: 6px; font-size: 14px; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .nav__menu > a:hover { color: var(--ink); }

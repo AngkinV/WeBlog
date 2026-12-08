@@ -661,3 +661,70 @@
 - 原稿验收者既有一测试脚本/6截图清理仅历史；保留旧原稿/备份/original.html、原稿verification.json、正式新UI报告、全部Source/图/用户交付。本次仅Edit关于标记区与既有handoff，不创建或清理其他文件，不启动任何验证/服务。
 - 统一用户总结引用 `WeBlog-界面改版完成与接续-2026-12-06.md`（已 Write/Read），关于素材用途不覆盖首页图源授权。前轮关于两份文档窗口已归还首页；最后集中状态再由首页明确移交 `hc:t19` 并完成。四个协作会话均已结束，无本轮文档或源码写窗口；后续按新授权维护。
 <!-- weblog-about:end -->
+
+<!-- weblog-github:begin -->
+## 2026-12-08：导航 GitHub 入口 + 热力图改真实 GitHub 数据（线程 `mxe7m01tbpp2uh1kos4`）
+
+**授权范围：** 用户要求（1）右上角加 GitHub 图标跳自己的 GitHub；（2）活跃热力图跑真实 GitHub 数据并放几个仓库跳转。未授权部署、提交、推送。
+
+**改动：**
+- 8 个页面 `.nav__tools` 末尾加 `.nav__github` 锚点 → `https://github.com/AngkinV`；样式在 `css/editorial.css`，含 `@media (max-width: 380px)` 一档窄屏收敛。
+- `pages/log.html` 重写为 GitHub 贡献视图；`js/log.js` 重写为读 `js/github.js`；新增 `js/github.js`（快照 + 接口刷新）与 `scripts/update-github-snapshot.mjs`。
+- `css/activity.css`、`css/interiors.css` 删掉原「写作动态/近期文章/当天文章」死样式；`css/activity.css` 末尾新增 `.repo-card` 系列。
+- `js/data.js` 填 `url` 与 `author.links` 的 GitHub href。
+
+**数据口径：** 贡献走 `github-contributions-api.jogruber.de`（带 CORS）；仓库走 `api.github.com`。官方 `github.com/users/<name>/contributions` 无 CORS 头，浏览器读不了。**本机系统代理 127.0.0.1:7890 会拦 jogruber 域名**，本地无头浏览器测试需 `--no-proxy-server`；真实访客不受影响。
+
+**已验证（2026-12-08 实测）：** 8 页锚点属性齐全；1440/390/360/320px 深浅两主题截图核对；热力图 365 格 + 4 年份 + 8 仓库卡 + 12 篇站内归档；年份切换 2026=282、2025=17、2024=0、2023=1 与 GitHub 一致；键盘单 Tab 停靠点与方向键位移正常；4 张样式表浏览器内正常解析。
+
+**未做：** 未提交、未推送（`gh` 仍未登录，`origin` 停在 `d4d9545`）；未部署，`weblog.angkin.cn` 由 Cloudflare 服务，本仓库无部署配置。
+
+详细交付见 `WeBlog-GitHub入口与真实热力图-2026-12-08.md`。
+<!-- weblog-github:end -->
+
+<!-- weblog-about-v2:begin -->
+## 2026-12-08 追加：关于页扩充 + 写的人改为 AngkinV（线程 `mxe7m01tbpp2uh1kos4`）
+
+- `js/data.js`：`author.name` = `AngkinV`，`bio` = 「写代码，也把过程写下来。」。名字单点数据，关于页/写作台/留言板/RSS 全站跟随；`README.md` 两处旧名字说明已同步。
+- `pages/about.html` 新增三段：`04 / BY THE NUMBERS`（文章数、时间跨度、话题数、最常写类型）、「写过的话题」（比例条 + 跳转）、「最近的记录」（最近 5 篇按提交记录排）。数字全部由 `NPJX.sorted()` 与 `BLOG.types` 实时算出，无写死值。
+- `js/about.js` 增加上述三段的渲染；`js/posts.js` 支持 `?scope=<话题>` 预填搜索并按话题筛选，手改搜索词时清除该参数。
+- `css/about.css` 新增样式与 1023/767/399px 三档重排。**注意：此前曾误删 `interiors.css` 中活动页死样式导致三处选择器列表断裂，已修复并用浏览器 `cssRules` 数量校验（337/196/96/128）。**
+- 实测：12 篇 / 152 天 / 6 话题 / fix 4 篇；`?scope=js` 筛出 5 篇；`?scope=不存在` 空态正常；320–1440 六档无横向溢出；深浅两主题截图核对；七页无脚本报错。
+- 仍未提交、未推送、未部署。
+<!-- weblog-about-v2:end -->
+
+<!-- weblog-logo:begin -->
+## 2026-12-08 追加：站点 logo 换手写笔迹标（线程 `mxe7m01tbpp2uh1kos4`）
+
+- 用户提供的 SVG（antfu.me 手写「af」签名，含 `<mask>` + 描边路径）替换了 8 个页面 `.brand__mark` 里的代码图标。最终只用被裁切的实心 path（`fill="currentColor"`，无 mask 无 title），视口收紧为 `viewBox="24 6 50 89"`。
+- `css/editorial.css`：`.brand__mark` 去方块底，改 `color: var(--ink)` + `height: 32px` + 宽度自适应；加 `.brand:hover .brand__mark { color: var(--accent) }`。`css/style.css` 同选择器的旧方块定义已同步改掉（加载顺序在前，不改会覆盖）。
+- 窄屏高度：1023→28px、767→26px、380→26px。
+- 实测：8 页 SVG 属性一致校验通过；logo 与导航栏垂直中心均为 Y=32；深浅主题截图核对；390px 窄屏正常；hover 变 `#D9467A` 已验证（无头 Chrome 不模拟 `:hover`，靠注入等价规则验证）。
+- 仍未提交、未推送、未部署。
+<!-- weblog-logo:end -->
+
+<!-- weblog-dates:begin -->
+## 2026-12-08 追加：文章日期全部挪到 2026-09-15 之后
+
+- `js/data.js` 12 篇的 `date` 重新排：原来 5 篇早于 9/15，现在全部落在 2026-09-16 ~ 2026-11-20，严格降序、无重复。正文未改（已确认正文没有具体时间引用）。
+- 连带自动变化：关于页时间跨度 152 天 → **66 天**、起始日 2026-09-16；热力图文章归档月份分组 6 个 → 3 个（11/10/9 月）；文章列表仍 12 篇降序。
+- 顺手改了 `js/home.js` 首页右上角日期格式：`2026-09 / 11-20` → `2026-09-16 — 2026-11-20`。
+- 坑：按字符串替换改日期会撞车并打乱顺序，要按行号定位。本次已修正。
+- 实测：8 页 × 6 档宽度无横向溢出、无脚本报错；320px 下首页日期行折成两行但不出框。
+- 仍未提交、未推送、未部署。
+<!-- weblog-dates:end -->
+
+<!-- weblog-push-pr:begin -->
+## 2026-12-08 23:3x：已推送并开 PR #1（线程 `mxeuvah8rwtz2d2f10l`）
+
+**授权：** 用户「推送一下，提交 pr」。仅 WeBlog 仓库推送与 PR，不含部署、不改其他仓库。
+
+**关键事实：**
+- 远端地址由 SSH 改为 HTTPS（`https://github.com/AngkinV/WeBlog.git`）。本机无可用 SSH key，SSH fetch 报 `Permission denied (publickey)`；HTTPS 走系统钥匙串 token，可用。**`gh` 仍未登录，不影响 git。**
+- 分支 `feat/github-heatmap-about-refresh`；业务提交 `9079780`（25 文件 +1539/−593），文档补记 `5cad13a`。
+- PR **#1** <https://github.com/AngkinV/WeBlog/pull/1>，base `main`；远端 changed_files 已核对为 25，无混入。
+- 提交前凭据模式扫描无命中。
+- **`video/`（26.4MB mp4 壁纸）未提交**，页面未引用，保持未跟踪。
+- `main` = `origin/main` = `d4d9545`，改动未合并。仓库 public，默认分支 main，部署链路未接。
+<!-- weblog-push-pr:end -->
+
