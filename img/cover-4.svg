@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1F1F1F"/></pattern></defs><rect width="800" height="600" fill="#0A0A0A"/><rect width="800" height="600" fill="url(#g)"/>
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <path d="M130 330H670" stroke="#EDEDED"/>
+    <path d="M250 330C300 330 300 220 350 220H470C520 220 520 330 570 330" stroke="#BC8CFF"/>
+    <path d="M350 330C390 330 390 420 430 420H600" stroke="#D29922"/>
+  </g>
+  <g stroke="#0A0A0A" stroke-width="6">
+    <circle cx="160" cy="330" r="15" fill="#EDEDED"/><circle cx="250" cy="330" r="15" fill="#EDEDED"/>
+    <circle cx="350" cy="330" r="15" fill="#EDEDED"/><circle cx="460" cy="330" r="15" fill="#EDEDED"/>
+    <circle cx="570" cy="330" r="18" fill="#3FB950"/><circle cx="650" cy="330" r="15" fill="#EDEDED"/>
+    <circle cx="380" cy="220" r="15" fill="#BC8CFF"/><circle cx="450" cy="220" r="15" fill="#BC8CFF"/>
+    <circle cx="460" cy="420" r="15" fill="#D29922"/><circle cx="560" cy="420" r="15" fill="#D29922"/>
+  </g>
+</svg>

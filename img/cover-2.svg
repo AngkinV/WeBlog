@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1F1F1F"/></pattern></defs><rect width="800" height="600" fill="#0A0A0A"/><rect width="800" height="600" fill="url(#g)"/>
+  <path d="M400 170a130 130 0 0 0 0 260Z" fill="#EDEDED"/>
+  <path d="M400 170a130 130 0 0 1 0 260Z" fill="#111111"/>
+  <circle cx="400" cy="300" r="130" fill="none" stroke="#EDEDED" stroke-width="3"/>
+  <g stroke="#D29922" stroke-width="6" stroke-linecap="round">
+    <path d="M200 300h40"/><path d="M244 196l28 28"/><path d="M244 404l28-28"/>
+  </g>
+  <g fill="#58A6FF">
+    <circle cx="590" cy="210" r="5"/><circle cx="632" cy="300" r="4"/><circle cx="584" cy="392" r="5"/><circle cx="668" cy="238" r="3"/><circle cx="660" cy="364" r="3"/>
+  </g>
+</svg>

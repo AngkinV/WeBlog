@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="245" viewBox="0 0 480 245" fill="none">
+  <title>代码与思考的分支轨迹</title>
+  <desc>深灰底上的银灰细线与节点，交错的分支中有一条克制的玫红连线。这是一幅装饰插画，不是实际 Git 提交数据。</desc>
+  <defs>
+    <linearGradient id="paper" x1="240" y1="0" x2="240" y2="245" gradientUnits="userSpaceOnUse"><stop stop-color="#1C1E23"/><stop offset="1" stop-color="#0E0E10"/></linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="translate(234 44) rotate(90) scale(195 340)" gradientUnits="userSpaceOnUse"><stop stop-color="#D7D3D7" stop-opacity=".035"/><stop offset="1" stop-color="#D7D3D7" stop-opacity="0"/></radialGradient>
+    <linearGradient id="silver" x1="28" y1="132" x2="454" y2="132" gradientUnits="userSpaceOnUse"><stop stop-color="#C4C3C7" stop-opacity=".85"/><stop offset=".6" stop-color="#AAA8AE" stop-opacity=".7"/><stop offset="1" stop-color="#77757C" stop-opacity=".65"/></linearGradient>
+    <linearGradient id="rose" x1="214" y1="155" x2="454" y2="76" gradientUnits="userSpaceOnUse"><stop stop-color="#C67793" stop-opacity=".62"/><stop offset="1" stop-color="#D9467A" stop-opacity=".62"/></linearGradient>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h480v245H0z"/>
+  <path fill="url(#light)" d="M0 0h480v245H0z"/>
+  <g stroke="url(#silver)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 120h35c28 0 25-44 71-44h96c26 0 44-1 57-14 13-12 4-27-6-22"/>
+    <path d="M63 120h69c23 0 24 0 48 0h55"/>
+    <path d="M65 120c32 0 31 43 69 43h45c26 0 37 35 75 35h155"/>
+    <path d="M63 120c31 0 22 59 77 59 38 0 23 26 74 26h145"/>
+    <path d="M180 163c27 0 22 28 57 28 35 0 30-32 62-32h85c41 0 30-39 69-39"/>
+    <path d="M283 160c29 0 17-46 49-46 21 0 11 22 35 22h55"/>
+  </g>
+  <path d="M180 120h31c47 0 29 49 77 49 46 0 39-50 78-50 42 0 30-43 61-43h27" stroke="url(#rose)" stroke-width="1.6" stroke-linecap="round"/>
+  <g fill="#17181C" stroke="#A3A1A8" stroke-width="1.2">
+    <circle cx="28" cy="120" r="4.5"/>
+    <circle cx="181" cy="76" r="7"/>
+    <circle cx="233" cy="76" r="3.5"/>
+    <circle cx="281" cy="46" r="5"/>
+    <circle cx="180" cy="120" r="4.3"/>
+    <circle cx="180" cy="163" r="5.5"/>
+    <circle cx="127" cy="179" r="3.8"/>
+    <circle cx="235" cy="205" r="7"/>
+    <circle cx="300" cy="205" r="3.5"/>
+    <circle cx="359" cy="205" r="4.5"/>
+    <circle cx="327" cy="114" r="7"/>
+    <circle cx="453" cy="120" r="3.5"/>
+    <circle cx="454" cy="76" r="6"/>
+  </g>
+  <circle cx="234" cy="120" r="3.5" fill="#262027" stroke="#BD7892" stroke-width="1.2"/>
+</svg>

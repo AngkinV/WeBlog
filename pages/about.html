@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于 · 能跑就行</title>
+  <meta name="description" content="关于这个技术博客、写的人，以及文章与思考的轨迹。">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/editorial.css">
+  <link rel="stylesheet" href="../css/about.css">
+</head>
+<body class="about-page">
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="../index.html"><span class="brand__mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg></span><span data-site-name>能跑就行</span></a>
+      <button type="button" class="tool nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="打开主导航">菜单</button>
+      <nav class="nav__menu" id="nav-menu" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="posts.html">文章</a>
+        <a href="log.html">活跃热力图</a>
+        <a href="links.html">友链</a>
+        <a href="about.html" aria-current="page">关于</a>
+      </nav>
+      <div class="nav__tools">
+        <button type="button" class="tool tool--icon" id="theme-btn" aria-label="当前主题：深夜；点击切换主题" title="主题：深夜"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg><span class="sr-only" data-tool-label>主题：深夜</span></button>
+        <button type="button" class="tool tool--icon" id="motion-btn" aria-pressed="false" aria-label="关闭页面动态效果" title="动态：开"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M10 8v8m4-8v8"/></svg><span class="sr-only" data-tool-label>动态：开</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap about-main">
+    <div class="about-meta">
+      <span class="about-meta__label"><i aria-hidden="true"></i>关于 / 这个博客与写的人</span>
+      <span data-about-period></span>
+    </div>
+
+    <section class="about-hero" aria-labelledby="about-title">
+      <figure class="about-visual" aria-label="这个博客的文章档案">
+        <span class="about-visual__rail" aria-hidden="true">TRACE · EDITORIAL ARCHIVE</span>
+        <div class="about-arch">
+          <div class="about-arch__meta">
+            <span>ARCHIVE / <span data-count="all"></span></span>
+            <span class="about-arch__status"><i aria-hidden="true"></i>ARTICLES</span>
+          </div>
+          <div class="about-artwork">
+            <img src="../img/about-trace.svg" width="480" height="245" alt="" aria-hidden="true" fetchpriority="high">
+            <div class="about-artwork__caption">
+              <p>关于 · <span data-site-name>能跑就行</span></p>
+              <span>关于 · 有迹</span>
+              <small>Notes on learning and development.</small>
+            </div>
+          </div>
+          <a class="about-terminal" id="about-latest" href="posts.html">
+            <span class="about-terminal__command"><span>$ ls posts/</span><span>最新文章 ↗</span></span>
+            <span class="about-terminal__meta" data-about-latest-meta></span>
+            <span class="about-terminal__title" data-about-latest-title>浏览文章档案</span>
+          </a>
+        </div>
+        <figcaption class="about-visual__footer">
+          <span>写代码，也写下过程 · <span data-count="all"></span> 篇文章</span>
+          <span class="about-signature" data-author="name"></span>
+        </figcaption>
+      </figure>
+
+      <div class="about-intro">
+        <div class="about-intro__heading">
+          <p class="about-quote">「先让它跑起来，再回来修。」</p>
+          <h1 id="about-title"><span data-cursor="blend">关于「<span data-site-name>能跑就行</span>」</span></h1>
+        </div>
+        <p class="about-lede"><span data-about-description>一个技术博客，记写代码时踩的坑、新学的东西，还有后来改掉的主意。</span>文章不长，一篇只讲一件事。</p>
+        <div class="about-author">
+          <span class="about-author__avatar" data-author="avatar" aria-hidden="true"></span>
+          <div class="about-author__identity"><span>写的人</span><strong data-author="name"></strong></div>
+        </div>
+        <div class="about-actions">
+          <a class="btn about-action" href="#contact"><span>联系与友链</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <a class="btn btn--ghost about-action" href="posts.html"><span>浏览文章</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-qa" aria-label="关于这个站点的三个问题">
+      <div class="about-divider"><span>02 / Q&amp;A ARCHIVE</span><span>关于这个站点的三个问题</span></div>
+      <div class="about-principles">
+        <article class="about-question">
+          <div class="about-question__body">
+            <div class="about-question__meta"><span>01 / ORIGIN</span><span class="about-badge about-badge--rose">TRACE</span></div>
+            <h2>为什么叫“<span data-site-name>能跑就行</span>”</h2>
+            <p>一半是自嘲，一半是真心话：先让它跑起来，才有东西可以改。写下问题，也记下思考的轨迹。</p>
+          </div>
+          <div class="about-question__footer"><span>commit_history</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h5m8 0h5"/><circle cx="12" cy="12" r="4"/></svg></div>
+        </article>
+        <article class="about-question">
+          <div class="about-question__body">
+            <div class="about-question__meta"><span>02 / STACK</span><span class="about-badge">VANILLA</span></div>
+            <h2>这个站是怎么做的</h2>
+            <p>只用了 HTML、CSS 和 JavaScript，没有框架，保持轻量与纯粹。</p>
+          </div>
+          <div class="about-question__footer"><span>zero_dependencies</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></div>
+        </article>
+        <article class="about-question">
+          <div class="about-question__body">
+            <div class="about-question__meta"><span>03 / TAXONOMY</span><span class="about-badge">CONVENTIONAL</span></div>
+            <h2>文章为什么这么分类</h2>
+            <p>每篇文章都像一次代码提交那样标了类型（fix / feat / docs / refactor / chore）。</p>
+          </div>
+          <a class="about-question__footer about-question__link" href="#types"><span>fix · feat · docs</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4h8l10 10-7 7L3 10Z"/><circle cx="7.5" cy="8" r="1"/></svg><span class="sr-only">查看文章的五种类型与篇数</span></a>
+        </article>
+      </div>
+    </section>
+
+    <div class="about-extensions">
+      <details class="about-fold" id="about-types-panel">
+        <summary id="types"><span>文章的五种类型</span><span class="about-fold__hint">分类说明与篇数 <span aria-hidden="true">＋</span></span></summary>
+        <div class="about-fold__content">
+          <table class="table about-types__table">
+            <caption class="sr-only">本站已载入文章的分类说明和篇数</caption>
+            <thead><tr><th scope="col">类型</th><th scope="col">放什么</th><th scope="col">篇数</th></tr></thead>
+            <tbody>
+              <tr><td><a class="type type--fix" href="posts.html?type=fix">fix</a></td><td>踩坑：出了问题，以及怎么修好的</td><td data-count="fix"></td></tr>
+              <tr><td><a class="type type--feat" href="posts.html?type=feat">feat</a></td><td>新学：新学会的东西，第一次用上的技术</td><td data-count="feat"></td></tr>
+              <tr><td><a class="type type--docs" href="posts.html?type=docs">docs</a></td><td>笔记：读文档、读书时记下来的</td><td data-count="docs"></td></tr>
+              <tr><td><a class="type type--refactor" href="posts.html?type=refactor">refactor</a></td><td>改观：想法变了，推翻以前的自己</td><td data-count="refactor"></td></tr>
+              <tr><td><a class="type type--chore" href="posts.html?type=chore">chore</a></td><td>杂项：工具、习惯和其他零碎</td><td data-count="chore"></td></tr>
+            </tbody>
+          </table>
+          <a class="about-inline-link" href="log.html">查看活跃热力图 →</a>
+        </div>
+      </details>
+      <details class="about-fold" id="about-contact-panel">
+        <summary id="contact"><span>联系与继续阅读</span><span class="about-fold__hint">找到我与友链 <span aria-hidden="true">＋</span></span></summary>
+        <div class="about-fold__content about-contact-content">
+          <section aria-labelledby="about-profile-title">
+            <h2 id="about-profile-title">写的人</h2>
+            <p class="about-profile-bio" data-author="bio"></p>
+            <p class="me__links" data-author="links"></p>
+            <p id="about-contact-empty">暂未公开联系方式。</p>
+            <a class="about-inline-link" href="write.html#profile">编辑个人资料 →</a>
+            <a class="about-inline-link" href="links.html">看看朋友的站 →</a>
+          </section>
+          <aside aria-labelledby="next-title">
+            <h2 id="next-title">接着看</h2>
+            <ul class="about-next-links">
+              <li><a href="posts.html">全部文章 <span aria-hidden="true">→</span></a></li>
+              <li><a href="log.html">活跃热力图 <span aria-hidden="true">→</span></a></li>
+              <li><a href="links.html">友链 <span aria-hidden="true">→</span></a></li>
+              <li><a href="post.html?id=commit-style">分类规则是怎么来的 <span aria-hidden="true">→</span></a></li>
+            </ul>
+          </aside>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <footer class="foot"><div class="wrap foot__in"><p class="foot__copyright">© <span data-year>2026</span> <span data-site-name>能跑就行</span>. All rights reserved.</p><nav aria-label="页脚导航"><a href="../index.html">首页</a><a href="posts.html">文章</a><a href="log.html">活跃热力图</a><a href="links.html">友链</a><a href="about.html" aria-current="page">关于</a><button type="button" class="foot__rss" data-rss title="导出当前站内文章的 RSS 文件">RSS</button><a href="#main" data-back-top>回到顶部 ↑</a></nav></div><p class="sr-only" id="rss-status" role="status" aria-live="polite"></p></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/site.js"></script>
+  <script src="../js/motion.js"></script>
+  <script src="../js/cursor.js"></script>
+  <script src="../js/about.js"></script>
+</body>
+</html>

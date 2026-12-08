@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 460" fill="none" aria-hidden="true">
+  <defs><pattern id="code" width="30" height="26" patternUnits="userSpaceOnUse"><text x="1" y="18" fill="#FF65A0" font-family="monospace" font-size="15">01</text></pattern><clipPath id="eye"><path d="M42 225Q326 5 618 225Q327 435 42 225Z"/></clipPath></defs>
+  <path d="M42 225Q326 5 618 225Q327 435 42 225Z" fill="url(#code)"/>
+  <path d="M79 225Q328 62 581 225Q330 376 79 225Z" fill="#101013"/>
+  <g clip-path="url(#eye)"><circle cx="332" cy="222" r="98" fill="url(#code)"/><circle cx="332" cy="222" r="40" fill="#FF65A0"/><circle cx="305" cy="188" r="16" fill="#101013"/></g>
+  <g fill="#795367" font-family="monospace" font-size="12"><text x="50" y="80">0  1  0</text><text x="480" y="90">1  0</text><text x="78" y="360">1  0  1</text><text x="510" y="340">0  1</text></g>
+</svg>

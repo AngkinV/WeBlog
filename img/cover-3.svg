@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1F1F1F"/></pattern></defs><rect width="800" height="600" fill="#0A0A0A"/><rect width="800" height="600" fill="url(#g)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="110" y="250" font-size="30" fill="#A0A0A0" textLength="162" lengthAdjust="spacingAndGlyphs">0.1 + 0.2</text>
+    <text x="110" y="330" font-size="52" font-weight="700" fill="#EDEDED" textLength="548" lengthAdjust="spacingAndGlyphs">0.3000000000000000</text>
+    <text x="660" y="330" font-size="52" font-weight="700" fill="#FF7B72" textLength="30" lengthAdjust="spacingAndGlyphs">4</text>
+  </g>
+  <rect x="656" y="350" width="38" height="6" rx="3" fill="#FF7B72"/>
+  <rect x="110" y="392" width="92" height="30" rx="8" fill="none" stroke="#FF7B72" stroke-width="2"/>
+  <rect x="126" y="404" width="60" height="6" rx="3" fill="#FF7B72"/>
+</svg>

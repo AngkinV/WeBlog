@@ -1,0 +1,29 @@
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Local conversation records, snapshots and scratch work
+.alma/
+.alma-snapshots/
+.work/
+
+# Dependency caches and generated local logs
+node_modules/
+.cache/
+__pycache__/
+*.py[cod]
+*.log
+
+# Local secrets (keep example configuration publishable)
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+credentials*.json

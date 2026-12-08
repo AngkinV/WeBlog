@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>写作台 · 能跑就行</title>
+  <meta name="description" content="在网页上写文章、改个人资料、加友链、换开场视频。">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/editorial.css">
+  <link rel="stylesheet" href="../css/interiors.css">
+</head>
+<body class="interior-page write-page">
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="../index.html"><span class="brand__mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg></span><span data-site-name>能跑就行</span></a>
+      <button type="button" class="tool nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="打开主导航">菜单</button>
+      <nav class="nav__menu" id="nav-menu" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="posts.html">文章</a>
+        <a href="log.html">活跃热力图</a>
+        <a href="links.html">友链</a>
+        <a href="about.html">关于</a>
+      </nav>
+      <div class="nav__tools">
+        <button type="button" class="tool tool--icon" id="theme-btn" aria-label="当前主题：深夜；点击切换主题" title="主题：深夜"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg><span class="sr-only" data-tool-label>主题：深夜</span></button>
+        <button type="button" class="tool tool--icon" id="motion-btn" aria-pressed="false" aria-label="关闭页面动态效果" title="动态：开"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M10 8v8m4-8v8"/></svg><span class="sr-only" data-tool-label>动态：开</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="interior-meta"><span><i aria-hidden="true"></i>写作台 / 编辑与管理</span><span>内容仅保存在当前浏览器</span></div>
+
+    <div class="page-head">
+      <h1><span data-cursor="blend">写作台</span></h1>
+      <p>在这里填表、点提交，内容就直接显示在站里，不用改代码。</p>
+    </div>
+
+    <p class="callout">这里提交的内容存在<strong>这台电脑的这个浏览器</strong>里：你自己随时能看到，换一个浏览器或者别人打开就看不到。想让所有人都看到，去<a href="#backup">备份</a>里下载一份 data.js，替换掉项目里的那个文件。</p>
+
+    <nav class="tabs" aria-label="写作台的几个部分">
+      <a href="#post">文章</a>
+      <a href="#profile">个人资料</a>
+      <a href="#links">友链</a>
+      <a href="#opening">开场</a>
+      <a href="#backup">备份</a>
+    </nav>
+
+    <section class="panel" id="panel-post" aria-labelledby="p-heading">
+      <div class="editor">
+        <form class="form" id="post-form" novalidate>
+          <h2 id="p-heading">写一篇新的</h2>
+          <div class="field">
+            <label for="p-title">标题</label>
+            <input class="input" id="p-title" type="text" maxlength="80" autocomplete="off">
+            <p class="field__err" id="p-title-err"></p>
+          </div>
+          <div class="field">
+            <label for="p-type">类型</label>
+            <select class="input" id="p-type"></select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="p-scope">话题</label>
+              <input class="input" id="p-scope" type="text" maxlength="20" placeholder="比如 css" autocomplete="off">
+              <p class="field__err" id="p-scope-err"></p>
+            </div>
+            <div class="field">
+              <label for="p-date">日期</label>
+              <input class="input" id="p-date" type="date">
+              <p class="field__err" id="p-date-err"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="p-summary">摘要</label>
+            <input class="input" id="p-summary" type="text" maxlength="200" placeholder="一两句话，显示在文章列表里" autocomplete="off">
+            <p class="field__err" id="p-summary-err"></p>
+          </div>
+          <div class="field">
+            <label for="p-body">正文</label>
+            <textarea class="input" id="p-body" rows="14" aria-describedby="p-body-hint"></textarea>
+            <p class="field__hint" id="p-body-hint">空一行是新的一段。<code>## </code>开头是小标题，<code>- </code>开头是列表，上下各一行 <code>```</code> 包住的是代码。</p>
+            <p class="field__err" id="p-body-err"></p>
+          </div>
+          <div class="field">
+            <span class="field__label">封面图（可以不放）</span>
+            <div class="pick">
+              <img class="pick__img pick__img--cover" id="p-cover-img" alt="现在的封面" hidden>
+              <label class="btn btn--ghost file"><input class="sr-only" id="p-cover" type="file" accept="image/*">选一张图片</label>
+              <button type="button" class="btn btn--ghost" id="p-cover-clear" hidden>不要封面</button>
+            </div>
+            <p class="field__hint">封面会显示在文章详情里；不放封面也能正常发布。</p>
+            <p class="field__err" id="p-cover-err"></p>
+          </div>
+          <p class="notice" id="p-notice" role="status" hidden></p>
+          <div class="form__acts">
+            <button type="submit" class="btn" id="p-submit">发布</button>
+            <button type="button" class="btn btn--ghost" id="p-cancel" hidden>不改了</button>
+          </div>
+        </form>
+
+        <aside class="preview" aria-labelledby="preview-title">
+          <h2 class="sec-title" id="preview-title">预览</h2>
+          <div class="preview__box" id="p-preview"></div>
+        </aside>
+      </div>
+
+      <div class="rows-head">
+        <h2>全部文章</h2>
+        <span id="p-count"></span>
+      </div>
+      <ul class="rows" id="p-rows"></ul>
+      <p class="restore" id="p-restore" hidden><span id="p-restore-text"></span> <button type="button" class="copy" id="p-restore-btn">都恢复</button></p>
+    </section>
+
+    <section class="panel" id="panel-profile" aria-labelledby="a-heading" hidden>
+      <form class="form form--narrow" id="profile-form" novalidate>
+        <h2 id="a-heading">个人资料</h2>
+        <p class="form__lede">显示在首页的“关于我”和关于页的“写的人”。</p>
+        <div class="field">
+          <label for="a-name">名字</label>
+          <input class="input" id="a-name" type="text" maxlength="40" autocomplete="off">
+          <p class="field__err" id="a-name-err"></p>
+        </div>
+        <div class="field">
+          <label for="a-bio">一句自我介绍</label>
+          <input class="input" id="a-bio" type="text" maxlength="120" autocomplete="off">
+        </div>
+        <div class="field">
+          <span class="field__label">头像</span>
+          <div class="pick">
+            <img class="pick__img pick__img--avatar" id="a-avatar-img" alt="现在的头像" hidden>
+            <label class="btn btn--ghost file"><input class="sr-only" id="a-avatar" type="file" accept="image/*">选一张图片</label>
+            <button type="button" class="btn btn--ghost" id="a-avatar-clear" hidden>不要头像</button>
+          </div>
+          <p class="field__hint">会取图片中间的正方形。不放头像就显示名字的第一个字。</p>
+          <p class="field__err" id="a-avatar-err"></p>
+        </div>
+        <div class="field">
+          <label for="a-github">GitHub 或个人主页的网址（可以不填）</label>
+          <input class="input" id="a-github" type="url" maxlength="300" placeholder="https://github.com/你的用户名" autocomplete="off">
+          <p class="field__err" id="a-github-err"></p>
+        </div>
+        <div class="field">
+          <label for="a-mail">邮箱（可以不填）</label>
+          <input class="input" id="a-mail" type="email" maxlength="120" placeholder="name@example.com" autocomplete="off">
+          <p class="field__err" id="a-mail-err"></p>
+        </div>
+        <p class="notice" id="a-notice" role="status" hidden></p>
+        <div class="form__acts"><button type="submit" class="btn">保存</button></div>
+      </form>
+    </section>
+
+    <section class="panel" id="panel-links" aria-labelledby="f-heading" hidden>
+      <form class="form form--narrow" id="friend-form" novalidate>
+        <h2 id="f-heading">加一个友链</h2>
+        <p class="form__lede">加的站会出现在友链页的“朋友们”里。</p>
+        <div class="field">
+          <label for="f-name">站名</label>
+          <input class="input" id="f-name" type="text" maxlength="40" autocomplete="off">
+          <p class="field__err" id="f-name-err"></p>
+        </div>
+        <div class="field">
+          <label for="f-url">网址</label>
+          <input class="input" id="f-url" type="url" maxlength="300" placeholder="https://" autocomplete="off">
+          <p class="field__err" id="f-url-err"></p>
+        </div>
+        <div class="field">
+          <label for="f-desc">一句话介绍（可以不填）</label>
+          <input class="input" id="f-desc" type="text" maxlength="100" autocomplete="off">
+        </div>
+        <p class="notice" id="f-notice" role="status" hidden></p>
+        <div class="form__acts"><button type="submit" class="btn">加上</button></div>
+      </form>
+      <div class="rows-head"><h2>在这里加过的友链</h2></div>
+      <ul class="rows rows--narrow" id="f-rows"></ul>
+
+      <form class="form form--narrow form--next" id="url-form" novalidate>
+        <h2>本站的网址</h2>
+        <p class="form__lede">网站上线以后填。它会显示在友链页的“本站信息”里，方便别人复制。</p>
+        <div class="field">
+          <label for="u-url">网址</label>
+          <input class="input" id="u-url" type="url" maxlength="300" placeholder="https://" autocomplete="off">
+          <p class="field__err" id="u-url-err"></p>
+        </div>
+        <p class="notice" id="u-notice" role="status" hidden></p>
+        <div class="form__acts"><button type="submit" class="btn">保存</button></div>
+      </form>
+    </section>
+
+    <section class="panel" id="panel-opening" aria-labelledby="o-heading" hidden>
+      <div class="form form--narrow">
+        <h2 id="o-heading">开场</h2>
+        <p class="form__lede">打开首页时先播的那一段。默认是字符眼睛，可以换成你自己的视频。</p>
+        <p class="now" id="o-now"></p>
+        <video class="o-player" id="o-player" controls muted playsinline hidden></video>
+        <div class="field">
+          <label for="o-fit">视频怎么放</label>
+          <select class="input" id="o-fit">
+            <option value="cover">铺满整个屏幕（边上可能被裁掉）</option>
+            <option value="contain">完整显示（边上可能留空）</option>
+          </select>
+        </div>
+        <p class="notice" id="o-notice" role="status" hidden></p>
+        <div class="form__acts">
+          <label class="btn file"><input class="sr-only" id="o-file" type="file" accept="video/*">上传一个视频</label>
+          <button type="button" class="btn btn--ghost" id="o-remove" hidden>换回字符眼睛</button>
+          <a class="btn btn--ghost" id="o-watch" href="../index.html">去首页看一遍 →</a>
+        </div>
+        <ul class="hints">
+          <li>视频多长就播多长，播完再进首页。几秒钟最合适。</li>
+          <li>会静音播放。浏览器不允许带声音的视频自动播放。</li>
+          <li>格式用 MP4。上传时会先检查浏览器能不能放，放不了会告诉你。</li>
+          <li>播放时点一下屏幕、按任意键，都可以直接跳过。</li>
+          <li>上传的视频只存在这个浏览器里，也不会进备份文件。想让所有人都看到这段视频，要把视频文件放进项目文件夹，做法写在 README 里。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-backup" aria-labelledby="b-heading" hidden>
+      <div class="form form--narrow">
+        <h2 id="b-heading">备份</h2>
+        <p class="now" id="b-now"></p>
+        <p class="notice" id="b-notice" role="status" hidden></p>
+        <div class="acts-list">
+          <div>
+            <button type="button" class="btn" id="b-data">下载 data.js</button>
+            <p>把这个浏览器里的内容和原有的内容合成一份。用它替换项目里的 <code>js/data.js</code>，所有人打开网站都能看到，交作业、上线前做这一步。</p>
+          </div>
+          <div>
+            <button type="button" class="btn btn--ghost" id="b-backup">下载备份文件</button>
+            <p>只包含在这个浏览器里写的内容。换浏览器、换电脑时用。</p>
+          </div>
+          <div>
+            <label class="btn btn--ghost file"><input class="sr-only" id="b-import" type="file" accept=".json,application/json">导入备份</label>
+            <p>选一个之前下载的备份文件。这个浏览器里现有的内容会被它换掉。</p>
+          </div>
+          <div>
+            <button type="button" class="btn btn--ghost btn--danger" id="b-clear">清空这个浏览器里的内容</button>
+            <p>在网页上写的文章、资料、友链、留言都会删掉，站里回到只有原有内容的样子。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap foot__in"><p class="foot__copyright">© <span data-year>2026</span> <span data-site-name>能跑就行</span>. All rights reserved.</p><nav aria-label="页脚导航"><a href="../index.html">首页</a><a href="posts.html">文章</a><a href="log.html">活跃热力图</a><a href="links.html">友链</a><a href="about.html">关于</a><button type="button" class="foot__rss" data-rss title="导出当前站内文章的 RSS 文件">RSS</button><a href="#main" data-back-top>回到顶部 ↑</a></nav></div><p class="sr-only" id="rss-status" role="status" aria-live="polite"></p></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/site.js"></script>
+  <script src="../js/motion.js"></script>
+  <script src="../js/cursor.js"></script>
+  <script src="../js/write.js"></script>
+</body>
+</html>
