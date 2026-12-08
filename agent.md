@@ -713,3 +713,18 @@
 - 实测：8 页 × 6 档宽度无横向溢出、无脚本报错；320px 下首页日期行折成两行但不出框。
 - 仍未提交、未推送、未部署。
 <!-- weblog-dates:end -->
+
+<!-- weblog-push-pr:begin -->
+## 2026-12-08 23:3x：已推送并开 PR #1（线程 `mxeuvah8rwtz2d2f10l`）
+
+**授权：** 用户「推送一下，提交 pr」。仅 WeBlog 仓库推送与 PR，不含部署、不改其他仓库。
+
+**关键事实：**
+- 远端地址由 SSH 改为 HTTPS（`https://github.com/AngkinV/WeBlog.git`）。本机无可用 SSH key，SSH fetch 报 `Permission denied (publickey)`；HTTPS 走系统钥匙串 token，可用。**`gh` 仍未登录，不影响 git。**
+- 分支 `feat/github-heatmap-about-refresh`；业务提交 `9079780`（25 文件 +1539/−593），文档补记 `5cad13a`。
+- PR **#1** <https://github.com/AngkinV/WeBlog/pull/1>，base `main`；远端 changed_files 已核对为 25，无混入。
+- 提交前凭据模式扫描无命中。
+- **`video/`（26.4MB mp4 壁纸）未提交**，页面未引用，保持未跟踪。
+- `main` = `origin/main` = `d4d9545`，改动未合并。仓库 public，默认分支 main，部署链路未接。
+<!-- weblog-push-pr:end -->
+
