@@ -179,3 +179,26 @@
 - 七页无脚本报错。
 - 320px 下首页那行日期会折成两行（47px → 73px），没有溢出。
 - 关于页、热力图归档、文章列表、首页日期全部截图核对过。
+
+---
+
+## 追加：已提交并开 PR（2026-12-08 23:3x）
+
+用户授权「推送一下，提交 pr」。本轮已完成：
+
+- 本地远端地址从 SSH 改为 HTTPS：原来 `.git/config` 里是 `git@github.com:AngkinV/WeBlog.git`，本机没有可用 SSH key（`Permission denied (publickey)`）；改用 `https://github.com/AngkinV/WeBlog.git` 后 fetch/push 正常。凭据来自系统钥匙串（`credential.helper=osxkeychain`，账号 `146336792` = AngkinV），没有新开 `gh auth login`，`gh` 本身仍未登录（不影响 git 推送）。
+- 分支 `feat/github-heatmap-about-refresh`，提交 `9079780`（25 个文件，+1539 / −593）。
+- PR **#1**：<https://github.com/AngkinV/WeBlog/pull/1>，base `main`，已核对远端文件清单与本轮改动一致，无多余文件混入。
+- 提交前扫描过 `ghp_` / `github_pat_` / `sk-` / `AKIA` / PRIVATE KEY 等常见凭据模式，无命中。
+- **未纳入提交**：`video/`（`【哲风壁纸】3D-云层-天空.mp4`，26.4MB，页面未引用，`js/opening.js` 里 `VIDEO = ''` 是留空的）。仍是工作区未跟踪状态。
+
+### 现状
+
+- `main` 本地与 `origin/main` 一致，仍是 `d4d9545`；改动都在 PR 分支上，未合并。
+- 仓库是 **public**（`private: false`），默认分支 `main`。
+- 合并后如需上线，还要另外处理部署（`weblog.angkin.cn` 由 Cloudflare 服务，本仓库无部署配置）。
+
+### 下次继续
+
+1. 等 PR #1 review / 合并。
+2. 合并后确认 `main` 跟上，再考虑部署链路。
